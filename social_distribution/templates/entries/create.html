@@ -1,0 +1,15 @@
+<!-- templates/entries/create.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4" style="max-width:640px">
+  <a href="{% url 'entries:stream' %}" class="btn btn-sm btn-outline-secondary mb-3">← Back</a>
+  <h2>{% if editing %}Edit Post{% else %}New Post{% endif %}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">
+      {% if editing %}Save{% else %}Publish{% endif %}
+    </button>
+  </form>
+</div>
+{% endblock %}

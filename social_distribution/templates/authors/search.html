@@ -1,0 +1,22 @@
+<!-- templates/authors/search.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4" style="max-width:600px">
+  <a href="{% url 'entries:stream' %}" class="btn btn-sm btn-outline-secondary mb-3">← Back</a>
+  <h2>Search Authors</h2>
+  <form method="get">
+    <div class="input-group mb-3">
+      <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by name...">
+      <button class="btn btn-primary">Search</button>
+    </div>
+  </form>
+  {% for author in authors %}
+  <div class="d-flex align-items-center gap-2 mb-2">
+    {% if author.profile_image %}
+    <img src="{{ author.profile_image }}" width="40" height="40" class="rounded-circle">
+    {% endif %}
+    <a href="{% url 'authors:profile' author.serial %}">{{ author.display_name }}</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

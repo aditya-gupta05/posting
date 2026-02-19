@@ -1,0 +1,44 @@
+<!-- templates/authors/profile.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+  <a href="javascript:history.back()" class="btn btn-sm btn-outline-secondary mb-3">← Back</a>
+
+  <div class="d-flex gap-3 align-items-center mb-3">
+    {% if author.profile_image %}
+    <img src="{{ author.profile_image }}" width="80" height="80" class="rounded-circle">
+    {% endif %}
+    <div>
+      <h2>{{ author.display_name }}</h2>
+      <p>{{ author.description }}</p>
+      {% if author.github %}<a href="{{ author.github }}">GitHub</a>{% endif %}
+    </div>
+    <div class="ms-auto">
+      {% if is_own %}
+      <a href="{% url 'authors:edit_profile' %}" class="btn btn-warning">Edit Profile</a>
+      {% else %}
+      <form method="post" action="{% url 'authors:follow' author.serial %}">
+        {% csrf_token %}
+        <button class="btn {% if is_following %}btn-outline-secondary{% else %}btn-primary{% endif %}">
+          {% if is_following %}Unfollow{% else %}Follow{% endif %}
+        </button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if is_friend %}<span class="badge bg-success">Friends</span>{% endif %}
+
+  <h4 class="mt-4">Posts</h4>
+  {% for entry in entries %}
+  <div class="card mb-2">
+    <div class="card-body">
+      <a href="{% url 'entries:detail' entry.serial %}"><strong>{{ entry.title }}</strong></a>
+      <span class="text-muted small ms-2">{{ entry.published|date:"M d, Y" }} · {{ entry.visibility }}</span>
+      <p class="mb-0 mt-1">{{ entry.content|truncatewords:20 }}</p>
+    </div>
+  </div>
+  {% empty %}<p>No posts.</p>
+  {% endfor %}
+</div>
+{% endblock %}
